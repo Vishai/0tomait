@@ -81,6 +81,12 @@
           "record_in": "engagement.budget_notes"
         },
         {
+          "ask": "What do you pay per month today for the software and people-hours in these areas, and what monthly running cost would you accept afterward?",
+          "why": "Every build carries a monthly cost for model usage, hosting, data storage, subscriptions, and care. The current spend is the baseline the new figure gets compared to.",
+          "dig": "Add up the subscriptions from the statement. Ask whether a new monthly cost is acceptable if a larger one goes away.",
+          "record_in": "engagement.budget_notes"
+        },
+        {
           "ask": "What is explicitly outside this audit?",
           "why": "Scope stated at the start is the only defense against the audit growing by one favor at a time.",
           "dig": "Name the areas you will inventory but leave unranked, and get agreement out loud.",
@@ -665,12 +671,30 @@
   "classification": {
     "intro": "Classify every opportunity aloud at the readout. Recommending the cheaper class when it fits is how the audit earns trust.",
     "classes": [
-      { "class": "decision", "fits_when": "The blocker is an unmade business decision: whose process wins, who owns a record, what a word means. No tool fixes this. Name the decider and the date." },
-      { "class": "prompt", "fits_when": "One person does a writing or summarizing task by hand and can paste the input. No integration." },
-      { "class": "built-in feature", "fits_when": "A system they already pay for does this and nobody turned it on." },
-      { "class": "existing product", "fits_when": "The need is standard for the industry and a product sells it. Buying and migrating beats building." },
-      { "class": "ordinary automation", "fits_when": "The rule is fixed, the data is structured, and no judgment is involved." },
-      { "class": "agent job", "fits_when": "Recurring weekly, crosses two or more systems, a person currently carries the context, examples and exceptions exist, one owner can set the do, ask, never boundary, completion is verifiable, and monthly value passes the qualification threshold." }
+      {
+        "class": "decision",
+        "fits_when": "The blocker is an unmade business decision: whose process wins, who owns a record, what a word means. No tool fixes this. Name the decider and the date."
+      },
+      {
+        "class": "prompt",
+        "fits_when": "One person does a writing or summarizing task by hand and can paste the input. No integration."
+      },
+      {
+        "class": "built-in feature",
+        "fits_when": "A system they already pay for does this and nobody turned it on."
+      },
+      {
+        "class": "existing product",
+        "fits_when": "The need is standard for the industry and a product sells it. Buying and migrating beats building."
+      },
+      {
+        "class": "ordinary automation",
+        "fits_when": "The rule is fixed, the data is structured, and no judgment is involved."
+      },
+      {
+        "class": "agent job",
+        "fits_when": "Recurring weekly, crosses two or more systems, a person currently carries the context, examples and exceptions exist, one owner can set the do, ask, never boundary, completion is verifiable, and monthly value passes the qualification threshold."
+      }
     ]
   },
   "depth_gates": [
@@ -679,6 +703,7 @@
     "Every system has a verified answer on export and API access.",
     "Every core record has a source of truth or a named decider.",
     "Every opportunity has a monthly value figure and the arithmetic that produced it.",
+    "Every opportunity has a monthly running cost with a low and a high figure, and the volume each one assumes.",
     "You interviewed at least one operator per area without their manager leading the answers.",
     "You can state what you still do not know, and it is written in the findings.",
     "A competent engineer who never met the client could read the draft manifest and name the first build and its acceptance test."

@@ -160,6 +160,24 @@ function render(bank, picked, areas) {
   for (let i = 0; i < 5; i++) p('| | | | | | | | | |');
   p();
 
+  p('## Cost of ownership');
+  p();
+  p('Fill one row per ranked opportunity before the readout. The client is buying a running system, so the quote has to show what it costs to keep running.');
+  p();
+  p('| Opportunity | One-time build | Model usage per month | Hosting and database per month | New or changed subscriptions per month | Care per month | Owner hours per month | Months to pay back |');
+  p('| --- | --- | --- | --- | --- | --- | --- | --- |');
+  for (let i = 0; i < 5; i++) p('| | | | | | | | |');
+  p();
+  p('Rules for every figure in the table:');
+  p();
+  p('- [ ] **Show the arithmetic.** Model usage is items per month times calls per item times cost per call, taken from the counts gathered in the walkthroughs.');
+  p('- [ ] **Give a low and a high.** State the volume each one assumes, and what would push the cost above the high figure.');
+  p('- [ ] **Name who is billed.** Third-party usage runs in accounts the client owns, on the client\'s card.');
+  p('- [ ] **Subtract what gets retired.** List each subscription the plan removes and its monthly cost.');
+  p('- [ ] **Count the owner\'s time.** Review queues and approvals take hours from a named person each month.');
+  p('- [ ] **State the cost of doing nothing.** Use the monthly value figure from the opportunities table.');
+  p('- [ ] **Mark estimates as estimates.** A figure with no measured volume behind it is labeled as a guess until a shadow run replaces it.');
+  p();
   p('## Depth gates');
   p();
   p('The audit has gone deep enough when all of these are true. Any gate left open goes into the findings as a stated gap.');
