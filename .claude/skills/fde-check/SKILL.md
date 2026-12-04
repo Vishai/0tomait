@@ -25,6 +25,8 @@ findings.
 node fde-hub/tools/brief.js fde-hub/examples/meridian-freight.manifest.json > /dev/null
 node fde-hub/tools/scaffold.js fde-hub/patterns/document-intake-match.pattern.json > /dev/null
 node fde-hub/tools/report.js fde-hub/examples/meridian-freight.manifest.json --list > /dev/null
+node fde-hub/tools/intake.js --check
+node fde-hub/tools/intake.js --modules merger,scheduling,estimating,books --areas 3 > /dev/null
 ```
 
 Expected: exit 0 on each.
