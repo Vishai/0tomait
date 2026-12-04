@@ -53,6 +53,8 @@ next one, deliver the walkthrough.
 | [`tools/validate.js`](./tools/validate.js) | Zero-dependency validator for manifests and patterns, including role-coverage checks. |
 | [`tools/conform.js`](./tools/conform.js) | Conformance checker: verifies a shipped deployment repository lines up with its manifest and the method. |
 | [`tools/scaffold.js`](./tools/scaffold.js) | Turns a pattern into a per-client engagement workbook. |
+| [`intake/`](./intake/) | The intake audit: a question bank for discovery, before any flow is chosen. Provisional. |
+| [`tools/intake.js`](./tools/intake.js) | Turns the question bank into a discovery workbook, with every answer routed to a manifest field. |
 | [`tools/brief.js`](./tools/brief.js) | Compiles a manifest into an agent briefing, the context pack that turns "an agent with repo access" into "an agent that knows the client". |
 | [`tools/report.js`](./tools/report.js) | Field report intake: files bugs, friction, gaps, and usage notes into the manifest from the command line, and closes them with a recorded resolution. |
 | [`docs/thesis.md`](./docs/thesis.md) | Why this instead of a template library first. |
@@ -69,6 +71,9 @@ node fde-hub/tools/validate.js fde-hub/patterns/*.pattern.json
 
 # Check a shipped deployment repository against its manifest and the method
 node fde-hub/tools/conform.js --repo path/to/deployment
+
+# Before an engagement: generate the intake audit workbook for discovery
+node fde-hub/tools/intake.js --modules merger,scheduling --areas 2 --out intake-workbook.md
 
 # Start an engagement: generate the workbook for a pattern
 node fde-hub/tools/scaffold.js fde-hub/patterns/document-intake-match.pattern.json --out workbook.md

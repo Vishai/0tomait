@@ -1,0 +1,686 @@
+{
+  "intake_version": "0.1",
+  "maturity": "provisional",
+  "maturity_note": "Drafted from the process walkthrough agenda, the manifest sections, and the glue checklists in the pattern library. No engagement has run it end to end yet. The trade modules (crew scheduling, estimating, books) are designed from general knowledge of contracting operations and should be corrected by the first real intake.",
+  "sessions": [
+    {
+      "id": "pre-read",
+      "title": "Pre-read request",
+      "length": "No meeting. Sent 3 to 5 business days ahead.",
+      "with": "The sponsor, who forwards it to whoever holds each artifact.",
+      "purpose": "Collect real artifacts so the sessions can be spent on judgment and exceptions."
+    },
+    {
+      "id": "frame",
+      "title": "Framing session",
+      "length": "60 minutes",
+      "with": "Every principal who can veto the outcome, in one room.",
+      "purpose": "Agree on the problem, the outcome, the decision maker, and the boundary of the audit."
+    },
+    {
+      "id": "walkthrough",
+      "title": "Process walkthroughs",
+      "length": "60 to 90 minutes per business area",
+      "with": "The person who does the work, at their screen. Owners describe the process as designed. Operators show the process as run.",
+      "purpose": "Follow the last real item from trigger to verified completion, once per area and once per operation when two operations do the same job differently."
+    },
+    {
+      "id": "systems",
+      "title": "Systems and data review",
+      "length": "60 minutes",
+      "with": "Whoever holds admin logins, plus the bookkeeper or office manager.",
+      "purpose": "Inventory every system, export, spreadsheet, and text thread that carries business state."
+    },
+    {
+      "id": "readout",
+      "title": "Readout",
+      "length": "45 minutes",
+      "with": "The same people as the framing session.",
+      "purpose": "Present ranked opportunities, classify each one aloud, and recommend the smallest sufficient next step."
+    }
+  ],
+  "modules": [
+    {
+      "id": "frame",
+      "title": "The business and the ask",
+      "core": true,
+      "session": "frame",
+      "evidence": [
+        "Any written description of what they want: an email, a text thread, notes from an earlier conversation.",
+        "An org chart, or a list of names and jobs if no chart exists."
+      ],
+      "questions": [
+        {
+          "ask": "What happened that made this the month to fix it?",
+          "why": "The trigger event tells you what the client will measure success against. A client with no trigger event is browsing.",
+          "dig": "If the answer is 'we should use AI', ask what went wrong last week that prompted the thought.",
+          "record_in": "engagement.problem_statement"
+        },
+        {
+          "ask": "In 90 days, what is different on a normal Tuesday if this works?",
+          "why": "Outcomes stated as a changed day can be verified. Outcomes stated as 'being on the same page' cannot.",
+          "dig": "Push each outcome to a number or an observable event: bids out within 48 hours, one calendar, books closed by the 10th.",
+          "record_in": "engagement.outcomes"
+        },
+        {
+          "ask": "What have you already tried, bought, or abandoned?",
+          "why": "Abandoned tools explain current resistance and often still hold data. They also show what the team will tolerate.",
+          "dig": "Ask who chose the abandoned tool and who stopped using it first.",
+          "record_in": "systems[].lineage and handoff.debt"
+        },
+        {
+          "ask": "Who says yes to spending money on this, and who can stop it after a yes?",
+          "why": "One accountable owner is a qualification gate. Two principals with equal say and no tiebreak rule is a finding in itself.",
+          "dig": "Ask how the last disagreement between the principals was settled.",
+          "record_in": "spaces[].decision_maker and client.contacts"
+        },
+        {
+          "ask": "What is the budget range, and is it per month or one time?",
+          "why": "A build recommendation that exceeds the budget wastes the readout. Ask before you design.",
+          "dig": "If they decline to give a range, offer three brackets and ask which is closest.",
+          "record_in": "engagement.budget_notes"
+        },
+        {
+          "ask": "What is explicitly outside this audit?",
+          "why": "Scope stated at the start is the only defense against the audit growing by one favor at a time.",
+          "dig": "Name the areas you will inventory but leave unranked, and get agreement out loud.",
+          "record_in": "engagement.problem_statement"
+        },
+        {
+          "ask": "How do you want to hear from me, and how fast do you answer?",
+          "why": "Slow answers from the client are the most common cause of a late fixed-fee engagement.",
+          "dig": "Agree on one channel and one named person who answers within one business day.",
+          "record_in": "client.communication_norms"
+        }
+      ],
+      "done_when": [
+        "The problem statement fits in two sentences and the sponsor has read it back as correct.",
+        "Each outcome has a number or an observable event attached.",
+        "One named person holds the final yes, with a stated tiebreak if there are two principals.",
+        "The out-of-scope list is written down."
+      ]
+    },
+    {
+      "id": "people",
+      "title": "People and authority",
+      "core": true,
+      "session": "frame",
+      "evidence": [
+        "Names, roles, and tenure for everyone who touches the areas in scope."
+      ],
+      "questions": [
+        {
+          "ask": "For each area in scope, who does the work on a normal day, and who covers when they are out?",
+          "why": "Every flow needs an operator and a backup. A job with no cover is a staffing risk before any automation exists.",
+          "dig": "Ask what happened the last time that person took a week off.",
+          "record_in": "people[] and flows[].lineage"
+        },
+        {
+          "ask": "Who knows things that are written nowhere?",
+          "why": "This person is the real system of record. The audit depends on time with them, and so does any build.",
+          "dig": "Ask who everyone calls when something does not look right.",
+          "record_in": "people[].notes and handoff.risks"
+        },
+        {
+          "ask": "Who is likely to change roles, retire, or leave in the next 12 months?",
+          "why": "A planned departure sets a deadline on capturing what that person knows.",
+          "dig": "Ask the sponsor privately. People rarely answer this in a group.",
+          "record_in": "handoff.risks"
+        },
+        {
+          "ask": "Who will own whatever gets built, day to day, after I am gone?",
+          "why": "The handoff is the product. With no owner named at intake, there is nobody to hand it to.",
+          "dig": "The owner needs time in their week for it. Ask what they will stop doing.",
+          "record_in": "handoff.current_owner and spaces[].decision_maker"
+        },
+        {
+          "ask": "Who loses something if this works?",
+          "why": "Someone's spreadsheet, status, or overtime depends on the current way. Unnamed, that person quietly stops the rollout.",
+          "dig": "Ask who built the current process and how they feel about replacing it.",
+          "record_in": "handoff.risks"
+        }
+      ],
+      "done_when": [
+        "Every person who touches an in-scope area is in the people registry with a role.",
+        "Each area has a named operator, a named backup or a recorded gap, and a named future owner."
+      ]
+    },
+    {
+      "id": "language",
+      "title": "Language",
+      "core": true,
+      "session": "walkthrough",
+      "evidence": [
+        "Three real documents per area with the client's own labels on them: an estimate, a schedule, an invoice."
+      ],
+      "questions": [
+        {
+          "ask": "What do you call the thing you sell, from first phone call to final payment? Walk me through each name it has.",
+          "why": "Lead, estimate, bid, proposal, job, project, and work order can be seven things or two. The data model depends on the answer.",
+          "dig": "Ask when exactly a bid becomes a job, and who makes that true in the system.",
+          "record_in": "glossary"
+        },
+        {
+          "ask": "Which words mean different things to different people here?",
+          "why": "Systems that disagree on meaning cannot be reconciled by code. The glossary has to settle it first.",
+          "dig": "Listen for 'done', 'scheduled', 'sold', 'closed', and 'paid'. Ask two people to define each one separately.",
+          "record_in": "glossary"
+        },
+        {
+          "ask": "What are your statuses, and what makes something move from one to the next?",
+          "why": "Status transitions are the triggers for every automation. Informal transitions mean there is nothing to trigger from.",
+          "dig": "Ask to see an item currently in each status.",
+          "record_in": "glossary and entities[].quirks"
+        }
+      ],
+      "done_when": [
+        "The glossary has at least ten terms in the client's own words.",
+        "Every term that two people defined differently is recorded with both definitions."
+      ]
+    },
+    {
+      "id": "systems",
+      "title": "Systems inventory",
+      "core": true,
+      "session": "systems",
+      "evidence": [
+        "A list of every paid software subscription, taken from the card or bank statement.",
+        "Screenshots or exports from each system for one recent real item.",
+        "Any spreadsheet that someone opens every day."
+      ],
+      "questions": [
+        {
+          "ask": "Show me every place a job's information lives, including paper, whiteboards, text threads, and people's heads.",
+          "why": "The unofficial systems carry the real state. Clients list software and forget the whiteboard that runs the company.",
+          "dig": "Ask what they would lose if a specific phone fell in a lake.",
+          "record_in": "systems[]"
+        },
+        {
+          "ask": "For each system: who administers it, who pays for it, and whose email is the login tied to?",
+          "why": "Accounts tied to a personal email or a departed employee are a survival risk and an access blocker.",
+          "dig": "Ask them to log in to the admin screen while you watch.",
+          "record_in": "systems[].system_owner and systems[].access"
+        },
+        {
+          "ask": "For each system: can data come out, and can data go in, without a person typing?",
+          "why": "API, export, and import capability decide feasibility. Plan tier often gates the API.",
+          "dig": "Check the vendor's API documentation and the client's plan tier yourself. Do not accept 'I think so'.",
+          "record_in": "systems[].api and systems[].gotchas"
+        },
+        {
+          "ask": "When does each contract renew, and what does each one cost per month?",
+          "why": "Renewal dates set the window for retiring or consolidating a system. Total spend sizes the consolidation case.",
+          "dig": "Read the actual invoice. Annual prepayments hide in memory.",
+          "record_in": "systems[].lineage and handoff.risks"
+        },
+        {
+          "ask": "Which system does each person open first in the morning?",
+          "why": "The first-opened system is where new work has to appear, or nobody will see it.",
+          "dig": "Ask the operators, not the owners.",
+          "record_in": "systems[].purpose"
+        },
+        {
+          "ask": "Which of these would hurt most if it were down for a day?",
+          "why": "Criticality ranks where a mistake costs the most and where changes need the most care.",
+          "dig": "Ask for the last outage or lockout and what it cost.",
+          "record_in": "systems[].criticality"
+        }
+      ],
+      "done_when": [
+        "Every system has an owner, an admin login holder, a cost, a renewal date, and a verified answer on export and API.",
+        "At least one unofficial system (spreadsheet, whiteboard, text thread) is on the list, or you have confirmed by watching that none exists."
+      ]
+    },
+    {
+      "id": "entities",
+      "title": "Records and sources of truth",
+      "core": true,
+      "session": "systems",
+      "evidence": [
+        "A full export of customers and of jobs from each system that holds them."
+      ],
+      "questions": [
+        {
+          "ask": "For each core record (customer, job, estimate, invoice, employee, vendor): which system is right when two disagree?",
+          "why": "Source of truth is the first question every later build asks. An unanswered one becomes a silent data corruption.",
+          "dig": "Find a real disagreement in the exports and ask them to rule on it.",
+          "record_in": "entities[].source_of_truth and entities[].also_lives_in"
+        },
+        {
+          "ask": "How do you identify a job or a customer? Is that number or name ever reused, changed, or duplicated?",
+          "why": "Identifier reliability decides whether records can be joined across systems at all.",
+          "dig": "Count the duplicates in the export yourself before the meeting.",
+          "record_in": "entities[].identifier and entities[].quirks"
+        },
+        {
+          "ask": "How many of each record do you create per week, and how many are active right now?",
+          "why": "Volume decides whether a manual step is acceptable and whether automation pays for itself.",
+          "dig": "Count from the export. Estimates from memory run high on busy weeks.",
+          "record_in": "entities[].volume"
+        },
+        {
+          "ask": "What does cancelled, void, or dead look like in each system?",
+          "why": "Soft-deleted and abandoned records get double counted. Every system marks them differently.",
+          "dig": "Ask to see a cancelled job and a lost bid.",
+          "record_in": "entities[].quirks"
+        },
+        {
+          "ask": "Which records contain information that should stay private: pay rates, margins, customer financials?",
+          "why": "Sensitivity limits who can see a unified view and what can be sent to a model.",
+          "dig": "Ask who is currently able to see pay rates and margins, and whether that is intended.",
+          "record_in": "entities[].sensitivity and constraints[]"
+        }
+      ],
+      "done_when": [
+        "Each core record has one named source of truth, or the disagreement is recorded as an open decision with a named decider.",
+        "You have counted volume and duplicates from real exports."
+      ]
+    },
+    {
+      "id": "flows",
+      "title": "The last real item",
+      "core": true,
+      "session": "walkthrough",
+      "evidence": [
+        "The most recent completed item in each area, with every message, document, and system entry attached to it.",
+        "One item that went badly."
+      ],
+      "questions": [
+        {
+          "ask": "Show me the last real one. Start where it first arrived.",
+          "why": "A real item exposes the steps that a described process leaves out.",
+          "dig": "Do not accept 'usually'. Ask for the timestamp and the screen.",
+          "record_in": "flows[].trigger and flows[].steps"
+        },
+        {
+          "ask": "At each step: who did it, in what system, and how did they know it was their turn?",
+          "why": "Handoffs carried by memory or by shouting across the office are where work gets dropped.",
+          "dig": "Ask how long the item sat before each step.",
+          "record_in": "flows[].steps and flows[].human_in_the_loop"
+        },
+        {
+          "ask": "Where did someone make a judgment call, and what did they look at to make it?",
+          "why": "Judgment points set the approval boundary. The inputs to the judgment are what an agent would need.",
+          "dig": "Ask whether a new hire could make the same call, and what they would get wrong.",
+          "record_in": "flows[].human_in_the_loop and decisions[]"
+        },
+        {
+          "ask": "What happens when information is missing, two systems disagree, or a tool is down?",
+          "why": "Exceptions are most of the engineering cost. A process with unknown exceptions cannot be quoted at a fixed price.",
+          "dig": "Ask for the three most common reasons an item gets stuck.",
+          "record_in": "flows[].known_exceptions and flows[].failure_mode"
+        },
+        {
+          "ask": "How do you know it is finished and correct?",
+          "why": "Completion has to be verifiable from a source system or a receipt, or no acceptance test can be written.",
+          "dig": "Ask who checks, how often, and when a mistake was last caught late.",
+          "record_in": "flows[].steps and runbook.observability"
+        },
+        {
+          "ask": "How often does this happen, how many minutes does each one take, and what does a miss cost?",
+          "why": "Frequency, minutes, rework, and failure cost produce the monthly value figure that ranks opportunities and bounds the price.",
+          "dig": "Get counts from the system for the last 30 days. Time one item with a clock if you can.",
+          "record_in": "flows[].business_purpose and engagement.outcomes"
+        },
+        {
+          "ask": "Now show me one that went badly.",
+          "why": "The bad item shows the failure cost and the recovery path, which the good item hides.",
+          "dig": "Ask what it cost in money, in hours, and in the customer relationship.",
+          "record_in": "flows[].failure_mode and runbook.known_failures"
+        }
+      ],
+      "done_when": [
+        "One real item per area has been followed from trigger to verified completion with timestamps.",
+        "Each area has a 30-day count, minutes per item, and a cost for one failure.",
+        "You can list the top three exceptions per area from evidence."
+      ]
+    },
+    {
+      "id": "constraints",
+      "title": "Constraints",
+      "core": true,
+      "session": "frame",
+      "evidence": [
+        "License, insurance, and bonding certificates. Any customer contract with unusual terms."
+      ],
+      "questions": [
+        {
+          "ask": "What are you legally or contractually required to do in these areas?",
+          "why": "Regulatory and contractual constraints are fixed. They bound every design.",
+          "dig": "Ask the bookkeeper and the insurance agent's paperwork, not memory.",
+          "record_in": "constraints[] with kind regulatory or contractual"
+        },
+        {
+          "ask": "What rules exist because one person insists on them?",
+          "why": "A preference can be renegotiated and a regulation cannot. Recording which is which prevents a successor from breaking the wrong one.",
+          "dig": "For each rule ask 'what happens if we do not'. Record the stated consequence.",
+          "record_in": "constraints[] with kind preference, and constraints[].consequence"
+        },
+        {
+          "ask": "What must a machine never do without a person approving it?",
+          "why": "The do, ask, never boundary has to come from the owner. It is the core of any agent job contract.",
+          "dig": "Offer examples: send a price to a customer, move a crew, pay a vendor, change an invoice.",
+          "record_in": "constraints[] and decisions[]"
+        }
+      ],
+      "done_when": [
+        "Every constraint has a kind and a stated consequence.",
+        "The owner has stated at least three 'never without approval' actions."
+      ]
+    },
+    {
+      "id": "readiness",
+      "title": "Readiness and survival",
+      "core": true,
+      "session": "systems",
+      "evidence": [
+        "Twenty to fifty completed historical examples per area, including exceptions."
+      ],
+      "questions": [
+        {
+          "ask": "Can I get completed examples from the last 6 to 12 months, including the ones that went wrong?",
+          "why": "Evaluation against representative history requires history. Without it, any build is tested on guesses.",
+          "dig": "Open the export and check that the exception cases are distinguishable from the normal ones.",
+          "record_in": "entities[].volume and handoff.unfinished"
+        },
+        {
+          "ask": "Will every account, key, and subscription be in the company's name?",
+          "why": "Anything in the engineer's name fails the survival test on the day the engineer leaves.",
+          "dig": "Agree now who creates the accounts and whose card they bill.",
+          "record_in": "systems[].access and runbook.environments"
+        },
+        {
+          "ask": "Who will notice if it stops working on a Saturday?",
+          "why": "Absence is recorded out loud. A flow nobody monitors is a finding at intake, long before it is a failure in production.",
+          "dig": "Ask who notices today when the manual process is skipped.",
+          "record_in": "runbook.observability and handoff.risks"
+        },
+        {
+          "ask": "How comfortable is the team with new software, and what was the last tool rollout like?",
+          "why": "Adoption capacity limits how much can change in 90 days. Field crews and office staff differ.",
+          "dig": "Ask how long the last rollout took before people stopped using the old way.",
+          "record_in": "client.communication_norms and handoff.risks"
+        }
+      ],
+      "done_when": [
+        "You have real history in hand for each area, or its absence is recorded as a blocker.",
+        "Account ownership and a monitoring owner are named or recorded as gaps."
+      ]
+    },
+    {
+      "id": "merger",
+      "title": "Two operations becoming one",
+      "core": false,
+      "session": "frame",
+      "when": "Two companies, branches, or crews with separate habits are combining. Run every walkthrough twice, once per operation.",
+      "evidence": [
+        "The same three documents from each operation: a recent estimate, a week's schedule, an invoice.",
+        "Customer and vendor lists from both sides.",
+        "Whatever written agreement exists about how the combination works."
+      ],
+      "questions": [
+        {
+          "ask": "Legally and financially, what is the end state: one entity, one bank account, one set of books, one brand? By what date?",
+          "why": "Unifying software ahead of the legal and financial structure builds on a moving foundation. The date sets the cutover plan.",
+          "dig": "Ask whether the accountant and the attorney have given the same answer.",
+          "record_in": "client.business_summary and constraints[]"
+        },
+        {
+          "ask": "For each area, whose way wins? Has that been decided, and by whom?",
+          "why": "Process conflicts between the two sides are business decisions. Software cannot make them, and an engineer who picks a side inherits the resentment.",
+          "dig": "For each undecided area, get a named decider and a date. Record the decision with the rejected alternative.",
+          "record_in": "decisions[] with rejected alternatives, and spaces[].decision_maker"
+        },
+        {
+          "ask": "Where does each side do the same job differently? Show me both versions of one estimate and one scheduled week.",
+          "why": "Side-by-side artifacts make the differences concrete: markup rules, units, crew sizes, terms.",
+          "dig": "List every field that appears on one side's document and is missing from the other's.",
+          "record_in": "flows[].known_exceptions and glossary"
+        },
+        {
+          "ask": "How many customers, vendors, and employees appear on both sides?",
+          "why": "Overlap sizes the deduplication work and reveals customers who were quoted different prices by each side.",
+          "dig": "Match the two lists yourself by phone number and address before asking.",
+          "record_in": "entities[].quirks and entities[].also_lives_in"
+        },
+        {
+          "ask": "Do the two sides pay people, price work, or bill customers on different terms?",
+          "why": "Pay and pricing differences are the sensitive part of a combination. A unified view exposes them to everyone on day one.",
+          "dig": "Ask who is allowed to see the other side's rates today.",
+          "record_in": "entities[].sensitivity and constraints[]"
+        },
+        {
+          "ask": "What does each side do that the other does not do at all?",
+          "why": "Services, territories, and customer types unique to one side need a home in the combined model.",
+          "dig": "Ask which of those the combined company intends to keep.",
+          "record_in": "client.business_summary and entities[]"
+        },
+        {
+          "ask": "Which systems will be retired, and what history has to survive from each?",
+          "why": "If one system can simply be retired, a migration is the right job and a reconciliation layer is the wrong one.",
+          "dig": "Ask what they are required to keep for tax, warranty, and lien purposes.",
+          "record_in": "systems[].lineage and decisions[]"
+        },
+        {
+          "ask": "Who on each side is worried about this combination, and about what?",
+          "why": "The people asked to give up their way of working decide whether the unified process is used.",
+          "dig": "Talk to one operator from each side without their owner in the room.",
+          "record_in": "handoff.risks and people[].notes"
+        }
+      ],
+      "done_when": [
+        "The legal and financial end state has a date, or its absence is the first finding.",
+        "Each in-scope area has a recorded 'whose way wins' decision or a named decider with a date.",
+        "You hold side-by-side artifacts from both operations for each area."
+      ]
+    },
+    {
+      "id": "scheduling",
+      "title": "Crew scheduling and dispatch",
+      "core": false,
+      "session": "walkthrough",
+      "when": "The client sends people and equipment to job sites.",
+      "evidence": [
+        "Last week's schedule as it was planned on Monday and as it actually ran.",
+        "The list of crews, their skills, and the major equipment."
+      ],
+      "questions": [
+        {
+          "ask": "Where does the schedule live, who can change it, and how does a crew learn about a change?",
+          "why": "The schedule's real home and its change channel are where a unified schedule has to land.",
+          "dig": "Ask a crew lead how they found out where to be this morning.",
+          "record_in": "systems[] and flows[].steps"
+        },
+        {
+          "ask": "What has to be true before a job can go on the schedule?",
+          "why": "Deposit received, permit issued, materials delivered, and customer confirmed are the gates. They are also the cross-system dependencies.",
+          "dig": "Ask for a job that was scheduled before it was ready and what that cost.",
+          "record_in": "flows[].trigger and constraints[]"
+        },
+        {
+          "ask": "What moves the schedule: weather, material delays, a job running long, a sick crew member? How often did each happen last month?",
+          "why": "Reschedule causes and their frequency decide whether the value is in building the schedule or in repairing it.",
+          "dig": "Compare the Monday plan to the actual week and count the changes.",
+          "record_in": "flows[].known_exceptions"
+        },
+        {
+          "ask": "Who decides which job gets bumped, and on what basis?",
+          "why": "Bumping a job is a judgment with customer and cash consequences. It stays with a person.",
+          "dig": "Ask for the last bump and the reasoning behind it.",
+          "record_in": "flows[].human_in_the_loop and decisions[]"
+        },
+        {
+          "ask": "How far ahead can you see crew capacity, and how do you promise a start date to a customer?",
+          "why": "The link between sold work and available capacity is where bidding and scheduling meet.",
+          "dig": "Ask how often a promised start date was missed last quarter.",
+          "record_in": "flows[].business_purpose and entities[]"
+        },
+        {
+          "ask": "Do subcontractors, shared equipment, or inspections constrain the schedule?",
+          "why": "Outside parties cannot be put in the client's software. They need a separate channel.",
+          "dig": "Ask how a subcontractor is told a date has moved.",
+          "record_in": "constraints[] and flows[].known_exceptions"
+        },
+        {
+          "ask": "How do hours worked on a job get recorded and reach payroll and job costing?",
+          "why": "Time capture ties the schedule to the books. Weak time capture makes job costing fiction.",
+          "dig": "Trace one crew member's hours from last week to the paycheck and to the job.",
+          "record_in": "flows[].steps and entities[]"
+        }
+      ],
+      "done_when": [
+        "You have compared one planned week to the same actual week and counted the changes by cause.",
+        "The gates for scheduling a job are listed with the system that proves each one."
+      ]
+    },
+    {
+      "id": "estimating",
+      "title": "Estimating and bidding",
+      "core": false,
+      "session": "walkthrough",
+      "when": "The client prices work per job before winning it.",
+      "evidence": [
+        "The last five bids sent, including at least one won and one lost.",
+        "The price book, rate sheet, or spreadsheet used to build a number.",
+        "Final cost against bid for three completed jobs."
+      ],
+      "questions": [
+        {
+          "ask": "Follow the last bid from the first contact to the number the customer saw. Who touched it and how long did each step take?",
+          "why": "Bid turnaround is usually the measurable outcome. Most of the delay sits in waiting, which is cheaper to remove than labor.",
+          "dig": "Get the date of the site visit and the date the bid was sent.",
+          "record_in": "flows[].steps and flows[].trigger"
+        },
+        {
+          "ask": "How is the quantity measured: site visit, photos, drawings, satellite? Who does it?",
+          "why": "Takeoff is where expertise concentrates. It decides what can be assisted and what stays with the estimator.",
+          "dig": "Ask how often a takeoff error was found after the job started.",
+          "record_in": "flows[].human_in_the_loop"
+        },
+        {
+          "ask": "Where do unit prices, labor rates, and markup come from, and when were they last updated?",
+          "why": "A stale or personal price book is the largest hidden risk in bidding. It is also an entity with a source-of-truth question.",
+          "dig": "Ask whether two estimators would produce the same number for the same job. Then test it.",
+          "record_in": "entities[].source_of_truth and entities[].quirks"
+        },
+        {
+          "ask": "Who approves a bid before it goes out, and above what size?",
+          "why": "The approval threshold is the natural boundary for any automation that drafts bids.",
+          "dig": "Ask for a bid that went out and should have been reviewed.",
+          "record_in": "constraints[] and decisions[]"
+        },
+        {
+          "ask": "How many bids went out in the last 90 days, how many were won, and how long did each take?",
+          "why": "Volume, win rate, and turnaround produce the value figure for this area.",
+          "dig": "Count from sent mail or the CRM. Ask what happens to bids nobody follows up on.",
+          "record_in": "entities[].volume and engagement.outcomes"
+        },
+        {
+          "ask": "After a job ends, does anyone compare what it cost to what was bid?",
+          "why": "The feedback loop from job cost to price book is the highest-value connection between bidding and the books. Most small contractors lack it.",
+          "dig": "Ask for the margin on the last three jobs and how long that answer takes to produce.",
+          "record_in": "flows[] and handoff.recommended_next"
+        },
+        {
+          "ask": "How are change orders priced, approved by the customer, and billed?",
+          "why": "Change orders are where revenue leaks between the field, the estimate, and the invoice.",
+          "dig": "Ask for a change order that was done and never billed.",
+          "record_in": "flows[].known_exceptions and entities[]"
+        }
+      ],
+      "done_when": [
+        "You have turnaround time and win rate for the last 90 days from records.",
+        "You know where the price book lives, who owns it, and when it last changed.",
+        "You have bid against actual cost for at least three jobs, or the client could not produce it and that is recorded."
+      ]
+    },
+    {
+      "id": "books",
+      "title": "Books and job costing",
+      "core": false,
+      "session": "systems",
+      "when": "Accounting, invoicing, or payroll is in scope. Include the bookkeeper or outside accountant, or record this area as inventoried only.",
+      "evidence": [
+        "The chart of accounts and item list from each accounting system.",
+        "An aged receivables report.",
+        "One job's full trail: estimate, invoices, payments, costs."
+      ],
+      "questions": [
+        {
+          "ask": "Which accounting system and which accountant does each side use, and who is the bookkeeper day to day?",
+          "why": "The accountant has a veto on anything touching the books. Meeting them late restarts the design.",
+          "dig": "Ask the accountant directly what they would refuse to change before year end.",
+          "record_in": "systems[] and people[]"
+        },
+        {
+          "ask": "How does a won bid become an invoice? Who retypes what?",
+          "why": "Retyping between estimate and invoice is the most common connection worth building, and the most common source of billing errors.",
+          "dig": "Compare one estimate to its invoices line by line.",
+          "record_in": "flows[].steps"
+        },
+        {
+          "ask": "How do you bill: deposit, progress, completion, retainage? How is each one triggered?",
+          "why": "Billing triggers depend on field status. A missed trigger is delayed cash.",
+          "dig": "Ask for a job that was finished and invoiced late, and count the days.",
+          "record_in": "flows[].trigger and constraints[]"
+        },
+        {
+          "ask": "Do costs (materials, labor hours, subcontractors) get assigned to jobs? How current is that?",
+          "why": "Job costing is the precondition for knowing margin by job. A unified bidding process without it cannot learn.",
+          "dig": "Ask to see profit on one job completed last month. Time how long it takes.",
+          "record_in": "entities[] and flows[]"
+        },
+        {
+          "ask": "How is payroll run, and how do hours get from the field to payroll?",
+          "why": "Payroll is the highest-consequence flow in a small company. It defines a 'never without approval' boundary.",
+          "dig": "Ask what happens when a timesheet is wrong.",
+          "record_in": "flows[] and constraints[]"
+        },
+        {
+          "ask": "How much is owed to you right now past 30 days, and who chases it?",
+          "why": "Receivables follow-up is frequent, rule-bound, and measurable in dollars. It is often the cleanest first job.",
+          "dig": "Read the aged receivables report together.",
+          "record_in": "engagement.outcomes and flows[]"
+        },
+        {
+          "ask": "What does month-end look like, and how many days after month-end do you trust the numbers?",
+          "why": "Days to close is the baseline metric for the books. It also shows whether reconciliation is already a manual job.",
+          "dig": "Ask what gets fixed by hand every month.",
+          "record_in": "flows[].known_exceptions"
+        },
+        {
+          "ask": "What are the sales tax, lien, licensing, and record retention obligations?",
+          "why": "These are regulatory constraints with real penalties. They limit what can be migrated or deleted.",
+          "dig": "Confirm with the accountant. Owners often do not know.",
+          "record_in": "constraints[] with kind regulatory"
+        }
+      ],
+      "done_when": [
+        "The accountant or bookkeeper has been interviewed, or books is marked inventoried only.",
+        "You have traced one job from estimate to final payment through the accounting system.",
+        "You have days to close and receivables past 30 days as numbers."
+      ]
+    }
+  ],
+  "classification": {
+    "intro": "Classify every opportunity aloud at the readout. Recommending the cheaper class when it fits is how the audit earns trust.",
+    "classes": [
+      { "class": "decision", "fits_when": "The blocker is an unmade business decision: whose process wins, who owns a record, what a word means. No tool fixes this. Name the decider and the date." },
+      { "class": "prompt", "fits_when": "One person does a writing or summarizing task by hand and can paste the input. No integration." },
+      { "class": "built-in feature", "fits_when": "A system they already pay for does this and nobody turned it on." },
+      { "class": "existing product", "fits_when": "The need is standard for the industry and a product sells it. Buying and migrating beats building." },
+      { "class": "ordinary automation", "fits_when": "The rule is fixed, the data is structured, and no judgment is involved." },
+      { "class": "agent job", "fits_when": "Recurring weekly, crosses two or more systems, a person currently carries the context, examples and exceptions exist, one owner can set the do, ask, never boundary, completion is verifiable, and monthly value passes the qualification threshold." }
+    ]
+  },
+  "depth_gates": [
+    "Every in-scope area has one real item traced end to end with timestamps.",
+    "Every claim about volume, time, or cost comes from a record or a clock.",
+    "Every system has a verified answer on export and API access.",
+    "Every core record has a source of truth or a named decider.",
+    "Every opportunity has a monthly value figure and the arithmetic that produced it.",
+    "You interviewed at least one operator per area without their manager leading the answers.",
+    "You can state what you still do not know, and it is written in the findings.",
+    "A competent engineer who never met the client could read the draft manifest and name the first build and its acceptance test."
+  ]
+}
